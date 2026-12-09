@@ -1,0 +1,102 @@
+[
+  {
+    "v": 2,
+    "name": "My Medications",
+    "requests": [],
+    "headers": [],
+    "auth": {
+      "authType": "none",
+      "authActive": true
+    },
+    "folders": [
+      {
+        "v": 2,
+        "name": "Step 3",
+        "folders": [],
+        "headers": [],
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "requests": [
+          {
+            "v": "1",
+            "name": "Valid update",
+            "method": "PATCH",
+            "endpoint": "http://localhost:3000/api/users/1",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"Test User Updated\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Invalid email",
+            "method": "PATCH",
+            "endpoint": "http://localhost:3000/api/users/1",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"email\": \"not-an-email\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Extra field",
+            "method": "PATCH",
+            "endpoint": "http://localhost:3000/api/users/1",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"Test User\",\n  \"role\": \"admin\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Not found",
+            "method": "PATCH",
+            "endpoint": "http://localhost:3000/api/users/999",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"Ghost User\"\n}"
+            },
+            "requestVariables": []
+          }
+        ]
+      }
+    ]
+  }
+]
