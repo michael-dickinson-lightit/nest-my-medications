@@ -1,0 +1,260 @@
+[
+  {
+    "v": 2,
+    "name": "My Medications",
+    "requests": [],
+    "headers": [],
+    "auth": {
+      "authType": "bearer",
+      "authActive": true,
+      "token": "<<token>>"
+    },
+    "folders": [
+      {
+        "v": 2,
+        "name": "Auth",
+        "folders": [],
+        "headers": [],
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "requests": [
+          {
+            "v": "1",
+            "name": "Sign up",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/users",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "none",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "pw.env.set(\"userId\", String(pw.response.body.data.id));",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"Patient Demo\",\n  \"email\": \"patient.demo@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Login",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/auth/login",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "none",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "pw.env.set(\"token\", pw.response.body.data.accessToken);",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"email\": \"patient.demo@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Me",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/auth/me",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "pw.env.set(\"userId\", String(pw.response.body.data.id));",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          }
+        ]
+      },
+      {
+        "v": 2,
+        "name": "Step 3",
+        "folders": [],
+        "headers": [],
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "requests": [
+          {
+            "v": "1",
+            "name": "Valid update",
+            "method": "PATCH",
+            "endpoint": "http://localhost:3000/api/users/<<userId>>",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"Patient Demo Updated\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Invalid email",
+            "method": "PATCH",
+            "endpoint": "http://localhost:3000/api/users/<<userId>>",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"email\": \"not-an-email\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Extra field",
+            "method": "PATCH",
+            "endpoint": "http://localhost:3000/api/users/<<userId>>",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"Patient Demo\",\n  \"role\": \"admin\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Not found",
+            "method": "PATCH",
+            "endpoint": "http://localhost:3000/api/users/999",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"Ghost User\"\n}"
+            },
+            "requestVariables": []
+          }
+        ]
+      },
+      {
+        "v": 2,
+        "name": "Step 4",
+        "folders": [],
+        "headers": [],
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "requests": [
+          {
+            "v": "1",
+            "name": "List users (only me)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/users",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Get my user",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/users/<<userId>>",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Get another user (404)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/users/1",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Update without token (401)",
+            "method": "PATCH",
+            "endpoint": "http://localhost:3000/api/users/<<userId>>",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "none",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"No Token\"\n}"
+            },
+            "requestVariables": []
+          }
+        ]
+      }
+    ]
+  }
+]

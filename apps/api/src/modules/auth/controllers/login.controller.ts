@@ -1,11 +1,8 @@
 import { Controller, Post, Request, UseGuards } from '@nestjs/common';
-import { Request as ExpressRequest } from 'express';
 import { LoginAction } from '@common/domains/auth/actions/login.action';
 import { LoginResponseDto } from '@common/domains/auth/dto/response/login-response.dto';
-import { User } from '@common/domains/users/domain/user.entity';
+import { AuthenticatedRequest } from '@api/types/authenticated-request.type';
 import { LocalAuthGuard } from '@api/auth/strategies/local/local-auth.guard';
-
-type AuthenticatedRequest = ExpressRequest & { user: User };
 
 @Controller('auth')
 export class LoginController {
