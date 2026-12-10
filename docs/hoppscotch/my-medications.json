@@ -254,6 +254,113 @@
             "requestVariables": []
           }
         ]
+      },
+      {
+        "v": 2,
+        "name": "Step 7",
+        "folders": [],
+        "headers": [],
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "requests": [
+          {
+            "v": "1",
+            "name": "Create medication (201)",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/medications",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"Ibuprofen\",\n  \"rxcui\": \"5640\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-01\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Duplicate active name (422)",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/medications",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"IBUPROFEN\",\n  \"rxcui\": \"5640\",\n  \"dosage\": \"200 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-01\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Ends before it starts (422)",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/medications",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"Amoxicillin\",\n  \"dosage\": \"500 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\",\n  \"ends_on\": \"2026-12-01\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Frequency out of range (422)",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/medications",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"Paracetamol\",\n  \"dosage\": \"1 g\",\n  \"frequency_hours\": 30,\n  \"starts_on\": \"2026-12-01\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Without token (401)",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/medications",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "none",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"Paracetamol\"\n}"
+            },
+            "requestVariables": []
+          }
+        ]
       }
     ]
   }
