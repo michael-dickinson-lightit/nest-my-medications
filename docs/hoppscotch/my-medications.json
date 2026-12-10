@@ -468,6 +468,75 @@
             "requestVariables": []
           }
         ]
+      },
+      {
+        "v": 2,
+        "name": "Step 10",
+        "folders": [],
+        "headers": [],
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "requests": [
+          {
+            "v": "1",
+            "name": "My medications (defaults)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/me/medications",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Page 1, 2 per page",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/me/medications?page=1&perPage=2",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "perPage=abc (422)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/me/medications?perPage=abc",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          }
+        ]
       }
     ]
   }
