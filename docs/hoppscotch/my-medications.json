@@ -361,6 +361,113 @@
             "requestVariables": []
           }
         ]
+      },
+      {
+        "v": 2,
+        "name": "Step 9",
+        "folders": [],
+        "headers": [],
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "requests": [
+          {
+            "v": "1",
+            "name": "Create a medication to test",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/medications",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "pw.env.set(\"medicationId\", pw.response.body.data.id.toString());",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"Cetirizine\",\n  \"dosage\": \"10 mg\",\n  \"frequency_hours\": 24,\n  \"starts_on\": \"2026-12-01\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Get my medication (200)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/medications/<<medicationId>>",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Get another user's medication (404)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/medications/2",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Delete my medication (204)",
+            "method": "DELETE",
+            "endpoint": "http://localhost:3000/api/medications/<<medicationId>>",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Get after delete (404)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/medications/<<medicationId>>",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          }
+        ]
       }
     ]
   }
