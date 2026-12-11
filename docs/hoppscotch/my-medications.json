@@ -701,6 +701,113 @@
             "requestVariables": []
           }
         ]
+      },
+      {
+        "v": 2,
+        "name": "Step 12",
+        "folders": [],
+        "headers": [],
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "requests": [
+          {
+            "v": "1",
+            "name": "Login as patient",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/auth/login",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "none",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "pw.env.set(\"token\", pw.response.body.data.accessToken);",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"email\": \"patient.demo@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Search ibuprofen (200)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/drugs/search?name=ibuprofen",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Search ibupro (brand names first)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/drugs/search?name=ibupro",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Name too short (422)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/drugs/search?name=ib",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Without token (401)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/drugs/search?name=ibuprofen",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "none",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          }
+        ]
       }
     ]
   }

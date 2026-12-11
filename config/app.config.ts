@@ -27,6 +27,10 @@ export const appConfig = registerAs('app', () => ({
   bcrypt: {
     saltRounds: parseInt(process.env.BCRYPT_SALT_ROUNDS ?? '10', 10),
   },
+  rxnorm: {
+    baseUrl: process.env.RXNORM_BASE_URL!,
+    timeoutMs: 5000,
+  },
 }));
 
 export type AppConfigType = ConfigType<typeof appConfig>;

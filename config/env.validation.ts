@@ -5,6 +5,7 @@ import {
   IsNumber,
   IsOptional,
   IsString,
+  IsUrl,
   ValidateIf,
   validateSync,
 } from 'class-validator';
@@ -122,6 +123,9 @@ export class EnvironmentVariables {
   @IsNumber()
   @IsOptional()
   BCRYPT_SALT_ROUNDS?: number;
+
+  @IsUrl({ require_tld: false })
+  RXNORM_BASE_URL: string;
 }
 
 export function validate(config: Record<string, unknown>) {
