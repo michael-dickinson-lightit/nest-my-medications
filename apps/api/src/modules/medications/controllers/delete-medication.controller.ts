@@ -7,6 +7,9 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { JwtAuthGuard } from '@api/auth/strategies/jwt/jwt-auth.guard';
+import { Roles } from '@api/decorators/roles.decorator';
+import { RolesGuard } from '@api/guards/roles.guard';
+import { Role } from '@common/domains/users/domain/role.enum';
 import { BindModel } from '@api/decorators/bind-model.decorator';
 import { AuthenticatedRequest } from '@api/types/authenticated-request.type';
 import { DeleteMedicationAction } from '@common/domains/medications/actions/delete-medication.action';
@@ -18,7 +21,8 @@ export class DeleteMedicationController {
     private readonly deleteMedicationAction: DeleteMedicationAction,
   ) {}
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.Patient)
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   async handle(

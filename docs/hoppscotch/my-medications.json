@@ -537,6 +537,170 @@
             "requestVariables": []
           }
         ]
+      },
+      {
+        "v": 2,
+        "name": "Step 11",
+        "folders": [],
+        "headers": [],
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "requests": [
+          {
+            "v": "1",
+            "name": "List users without token (401)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/users",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "none",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Login as patient",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/auth/login",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "none",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "pw.env.set(\"token\", pw.response.body.data.accessToken);",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"email\": \"patient.demo@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Patient lists users (403)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/users",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Sign up with a role (422)",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/users",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "none",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"Role Demo\",\n  \"email\": \"role.demo@example.com\",\n  \"password\": \"Password123!\",\n  \"role\": \"admin\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Login as admin",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/auth/login",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "none",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "pw.env.set(\"token\", pw.response.body.data.accessToken);",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"email\": \"admin.demo@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Admin lists users (200)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/users",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Admin reads another user (200)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/users/3",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Admin lists medications (403)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/me/medications",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          }
+        ]
       }
     ]
   }

@@ -1,5 +1,8 @@
 import { Controller, Get, Query, Request, UseGuards } from '@nestjs/common';
 import { JwtAuthGuard } from '@api/auth/strategies/jwt/jwt-auth.guard';
+import { Roles } from '@api/decorators/roles.decorator';
+import { RolesGuard } from '@api/guards/roles.guard';
+import { Role } from '@common/domains/users/domain/role.enum';
 import { AuthenticatedRequest } from '@api/types/authenticated-request.type';
 import { ListMedicationsRequest } from '@api/modules/medications/requests/list-medications.request';
 import { ListMyMedicationsAction } from '@common/domains/medications/actions/list-my-medications.action';
@@ -12,7 +15,8 @@ export class ListMyMedicationsController {
     private readonly listMyMedicationsAction: ListMyMedicationsAction,
   ) {}
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.Patient)
   @Get('medications')
   async handle(
     @Request() req: AuthenticatedRequest,
