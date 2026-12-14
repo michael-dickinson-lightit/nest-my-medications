@@ -699,6 +699,25 @@
               "body": null
             },
             "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Admin searches drugs (403)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/drugs/search?name=ibuprofen",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
           }
         ]
       },
