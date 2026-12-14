@@ -30,6 +30,7 @@ describe('CreateMedicationAction', () => {
     jest
       .spyOn(Medication, 'createQueryBuilder')
       .mockReturnValue(builder as never);
+    return builder;
   };
 
   const mockSave = () =>
@@ -66,6 +67,18 @@ describe('CreateMedicationAction', () => {
       InvalidActionException,
     );
     expect(saveSpy).not.toHaveBeenCalled();
+  });
+
+  it('should allow the same name when the previous one has ended', async () => {
+    const builder = mockExists(false);
+    const saveSpy = mockSave();
+
+    await action.execute(7, dto);
+
+    expect(builder.andWhere).toHaveBeenCalledWith(
+      '(medication.ends_on IS NULL OR medication.ends_on >= CURRENT_DATE)',
+    );
+    expect(saveSpy).toHaveBeenCalled();
   });
 
   it('should dispatch the reminder job with only ids', async () => {
