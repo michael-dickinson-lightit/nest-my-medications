@@ -76,6 +76,25 @@
               "body": null
             },
             "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Sign out (forget the token)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/auth/me",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "pw.env.set(\"token\", \"\");",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
           }
         ]
       },
@@ -276,11 +295,11 @@
               "authType": "inherit",
               "authActive": true
             },
-            "preRequestScript": "",
+            "preRequestScript": "pw.env.set(\"medName\", \"Ibuprofen \" + Date.now());",
             "testScript": "",
             "body": {
               "contentType": "application/json",
-              "body": "{\n  \"name\": \"Ibuprofen\",\n  \"rxcui\": \"5640\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-01\"\n}"
+              "body": "{\n  \"name\": \"<<medName>>\",\n  \"rxcui\": \"5640\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-01\"\n}"
             },
             "requestVariables": []
           },
@@ -299,7 +318,7 @@
             "testScript": "",
             "body": {
               "contentType": "application/json",
-              "body": "{\n  \"name\": \"IBUPROFEN\",\n  \"rxcui\": \"5640\",\n  \"dosage\": \"200 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-01\"\n}"
+              "body": "{\n  \"name\": \"<<medName>>\",\n  \"rxcui\": \"5640\",\n  \"dosage\": \"200 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-01\"\n}"
             },
             "requestVariables": []
           },
@@ -383,11 +402,11 @@
               "authType": "inherit",
               "authActive": true
             },
-            "preRequestScript": "",
+            "preRequestScript": "pw.env.set(\"step9MedName\", \"Cetirizine \" + Date.now());",
             "testScript": "pw.env.set(\"medicationId\", pw.response.body.data.id.toString());",
             "body": {
               "contentType": "application/json",
-              "body": "{\n  \"name\": \"Cetirizine\",\n  \"dosage\": \"10 mg\",\n  \"frequency_hours\": 24,\n  \"starts_on\": \"2026-12-01\"\n}"
+              "body": "{\n  \"name\": \"<<step9MedName>>\",\n  \"dosage\": \"10 mg\",\n  \"frequency_hours\": 24,\n  \"starts_on\": \"2026-12-01\"\n}"
             },
             "requestVariables": []
           },
@@ -868,11 +887,11 @@
               "authType": "inherit",
               "authActive": true
             },
-            "preRequestScript": "",
+            "preRequestScript": "pw.env.set(\"step14MedName\", \"Loratadine \" + Date.now());",
             "testScript": "",
             "body": {
               "contentType": "application/json",
-              "body": "{\n  \"name\": \"Loratadine\",\n  \"dosage\": \"10 mg\",\n  \"frequency_hours\": 24,\n  \"starts_on\": \"2026-12-14\"\n}"
+              "body": "{\n  \"name\": \"<<step14MedName>>\",\n  \"dosage\": \"10 mg\",\n  \"frequency_hours\": 24,\n  \"starts_on\": \"2026-12-14\"\n}"
             },
             "requestVariables": []
           }
