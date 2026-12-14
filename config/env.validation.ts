@@ -1,5 +1,6 @@
 import { plainToInstance } from 'class-transformer';
 import {
+  IsEmail,
   IsIn,
   IsNotEmpty,
   IsNumber,
@@ -126,6 +127,16 @@ export class EnvironmentVariables {
 
   @IsUrl({ require_tld: false })
   RXNORM_BASE_URL: string;
+
+  @IsString()
+  @IsNotEmpty()
+  SMTP_HOST: string;
+
+  @IsNumber()
+  SMTP_PORT: number;
+
+  @IsEmail({ require_tld: false })
+  MAIL_FROM_ADDRESS: string;
 }
 
 export function validate(config: Record<string, unknown>) {

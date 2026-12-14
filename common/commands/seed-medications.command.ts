@@ -157,6 +157,7 @@ export class SeedMedicationsCommand extends CommandRunner {
       await this.createMedicationAction.execute(
         patient.id,
         new CreateMedicationDto(medication),
+        { sendReminder: false },
       );
       created++;
     }

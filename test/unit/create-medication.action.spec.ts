@@ -2,9 +2,16 @@ import { CreateMedicationAction } from '@common/domains/medications/actions/crea
 import { Medication } from '@common/domains/medications/domain/medication.entity';
 import { CreateMedicationDto } from '@common/domains/medications/dto/request/create-medication.dto';
 import { InvalidActionException } from '@common/exceptions/http/invalid-action.exception';
+import { JobDispatcher } from '@/apps/queue-worker/queue/dispatcher/job-dispatcher.service';
+import { MedicationReminderJob } from '@common/jobs/medication-reminder.job';
 
 describe('CreateMedicationAction', () => {
-  const action = new CreateMedicationAction();
+  const dispatch = jest.fn();
+  const reminderJob = {} as MedicationReminderJob;
+  const action = new CreateMedicationAction(
+    { dispatch } as unknown as JobDispatcher,
+    reminderJob,
+  );
   const dto = new CreateMedicationDto({
     name: 'Ibuprofen',
     rxcui: '5640',
@@ -25,15 +32,22 @@ describe('CreateMedicationAction', () => {
       .mockReturnValue(builder as never);
   };
 
-  afterEach(() => jest.restoreAllMocks());
+  const mockSave = () =>
+    jest.spyOn(Medication.prototype, 'save').mockImplementation(function (
+      this: Medication,
+    ) {
+      this.id = 42;
+      return Promise.resolve(this);
+    });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+    dispatch.mockReset();
+  });
 
   it('should save the medication for the given user', async () => {
     mockExists(false);
-    const saveSpy = jest
-      .spyOn(Medication.prototype, 'save')
-      .mockImplementation(function (this: Medication) {
-        return Promise.resolve(this);
-      });
+    const saveSpy = mockSave();
 
     const result = await action.execute(7, dto);
 
@@ -52,5 +66,26 @@ describe('CreateMedicationAction', () => {
       InvalidActionException,
     );
     expect(saveSpy).not.toHaveBeenCalled();
+  });
+
+  it('should dispatch the reminder job with only ids', async () => {
+    mockExists(false);
+    mockSave();
+
+    await action.execute(7, dto);
+
+    expect(dispatch).toHaveBeenCalledWith(reminderJob, {
+      medicationId: 42,
+      userId: 7,
+    });
+  });
+
+  it('should not dispatch the reminder when sendReminder is false', async () => {
+    mockExists(false);
+    mockSave();
+
+    await action.execute(7, dto, { sendReminder: false });
+
+    expect(dispatch).not.toHaveBeenCalled();
   });
 });

@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { JobsModule } from '@common/jobs/jobs.module';
 import { Medication } from '@common/domains/medications/domain/medication.entity';
 import { CreateMedicationAction } from './actions/create-medication.action';
 import { DeleteMedicationAction } from './actions/delete-medication.action';
@@ -7,7 +8,7 @@ import { EnsureMedicationOwnerAction } from './actions/ensure-medication-owner.a
 import { ListMyMedicationsAction } from './actions/list-my-medications.action';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Medication])],
+  imports: [TypeOrmModule.forFeature([Medication]), JobsModule],
   providers: [
     CreateMedicationAction,
     DeleteMedicationAction,

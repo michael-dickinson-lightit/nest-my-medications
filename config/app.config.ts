@@ -31,6 +31,11 @@ export const appConfig = registerAs('app', () => ({
     baseUrl: process.env.RXNORM_BASE_URL!,
     timeoutMs: 5000,
   },
+  mail: {
+    host: process.env.SMTP_HOST!,
+    port: parseInt(process.env.SMTP_PORT ?? '1025', 10),
+    from: process.env.MAIL_FROM_ADDRESS!,
+  },
 }));
 
 export type AppConfigType = ConfigType<typeof appConfig>;
