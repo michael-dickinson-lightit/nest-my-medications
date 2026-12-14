@@ -808,6 +808,37 @@
             "requestVariables": []
           }
         ]
+      },
+      {
+        "v": 2,
+        "name": "Step 14",
+        "folders": [],
+        "headers": [],
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "requests": [
+          {
+            "v": "1",
+            "name": "Create medication (sends reminder email, check http://localhost:8025)",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/medications",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"Loratadine\",\n  \"dosage\": \"10 mg\",\n  \"frequency_hours\": 24,\n  \"starts_on\": \"2026-12-14\"\n}"
+            },
+            "requestVariables": []
+          }
+        ]
       }
     ]
   }
