@@ -179,7 +179,7 @@
         "requests": [
           {
             "v": "1",
-            "name": "List users (only me)",
+            "name": "List users as patient (403 since step 11)",
             "method": "GET",
             "endpoint": "http://localhost:3000/api/users",
             "params": [],
@@ -414,6 +414,25 @@
             "v": "1",
             "name": "Get another user's medication (404)",
             "method": "GET",
+            "endpoint": "http://localhost:3000/api/medications/2",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Delete another user's medication (404)",
+            "method": "DELETE",
             "endpoint": "http://localhost:3000/api/medications/2",
             "params": [],
             "headers": [],
