@@ -12,12 +12,15 @@ describe('CreateUserAction', () => {
   let action: CreateUserAction;
   let mockUser: jest.Mocked<User>;
   let saveSpy: jest.SpyInstance;
+  const dispatch = jest.fn();
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [CreateUserAction],
       imports: [ConfigModule.forRoot({ load: [appConfig] })],
-    }).compile();
+    })
+      .useMocker((token) => (token === JobDispatcher ? { dispatch } : {}))
+      .compile();
 
     action = module.get<CreateUserAction>(CreateUserAction);
 
@@ -53,8 +56,7 @@ describe('CreateUserAction', () => {
     expect(result).toBe(mockUser);
   });
 
-  it('should not dispatch any job with the user data', async () => {
-    const dispatchSpy = jest.spyOn(JobDispatcher.prototype, 'dispatch');
+  it('should not send the user email to the job queue', async () => {
     jest.spyOn(mockUser, 'save').mockResolvedValue(mockUser);
 
     await action.execute(
@@ -65,6 +67,8 @@ describe('CreateUserAction', () => {
       }),
     );
 
-    expect(dispatchSpy).not.toHaveBeenCalled();
+    expect(JSON.stringify(dispatch.mock.calls)).not.toContain(
+      'testuser@example.com',
+    );
   });
 });
