@@ -1,5 +1,8 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ConfigModule } from '@nestjs/config';
+import { appConfig } from '@config/app.config';
+import { validate } from '@config/env.validation';
 import { DiscoveryModule } from '@nestjs/core';
 import { config } from '@config/datasource.config';
 import { SentryModule } from '@sentry/nestjs/setup';
@@ -9,6 +12,7 @@ import { QueueWorkerService } from './queue-worker.service';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({ isGlobal: true, validate, load: [appConfig] }),
     TypeOrmModule.forRoot(config),
     SentryModule.forRoot(),
     QueueModule,
