@@ -179,7 +179,7 @@
         "requests": [
           {
             "v": "1",
-            "name": "List users (only me)",
+            "name": "List users with token (200)",
             "method": "GET",
             "endpoint": "http://localhost:3000/api/users",
             "params": [],
