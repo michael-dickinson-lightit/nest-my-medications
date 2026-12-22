@@ -4,7 +4,6 @@ import { CreateUserAction } from '@common/domains/users/actions/create-user.acti
 import { CreateUserDto } from '@common/domains/users/dto/request/create-user.dto';
 import { User } from '@common/domains/users/domain/user.entity';
 import { JobDispatcher } from '@/apps/queue-worker/queue/dispatcher/job-dispatcher.service';
-import { JobsModule } from '@/common/jobs/jobs.module';
 import { appConfig } from '@config/app.config';
 
 jest.mock('@common/domains/users/domain/user.entity');
@@ -13,21 +12,20 @@ describe('CreateUserAction', () => {
   let action: CreateUserAction;
   let mockUser: jest.Mocked<User>;
   let saveSpy: jest.SpyInstance;
+  const dispatch = jest.fn();
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [CreateUserAction, JobDispatcher],
-      imports: [ConfigModule.forRoot({ load: [appConfig] }), JobsModule],
-    }).compile();
+      providers: [CreateUserAction],
+      imports: [ConfigModule.forRoot({ load: [appConfig] })],
+    })
+      .useMocker((token) => (token === JobDispatcher ? { dispatch } : {}))
+      .compile();
 
     action = module.get<CreateUserAction>(CreateUserAction);
 
     mockUser = new User() as jest.Mocked<User>;
     (User as unknown as jest.Mock).mockImplementation(() => mockUser);
-
-    jest.spyOn(JobDispatcher.prototype, 'dispatch').mockImplementation(() => {
-      return null;
-    });
   });
 
   afterEach(() => {
@@ -56,5 +54,21 @@ describe('CreateUserAction', () => {
     expect(saveSpy).toHaveBeenCalled();
 
     expect(result).toBe(mockUser);
+  });
+
+  it('should not send the user email to the job queue', async () => {
+    jest.spyOn(mockUser, 'save').mockResolvedValue(mockUser);
+
+    await action.execute(
+      new CreateUserDto({
+        name: 'testuser',
+        email: 'testuser@example.com',
+        password: 'testpassword123',
+      }),
+    );
+
+    expect(JSON.stringify(dispatch.mock.calls)).not.toContain(
+      'testuser@example.com',
+    );
   });
 });
