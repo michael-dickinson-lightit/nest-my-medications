@@ -1,5 +1,6 @@
 import { Expose, plainToInstance } from 'class-transformer';
 import { User } from '@common/domains/users/domain/user.entity';
+import { Role } from '@common/domains/users/domain/role.enum';
 
 export class UserResponseDto {
   constructor(user: User) {
@@ -14,6 +15,9 @@ export class UserResponseDto {
 
   @Expose()
   email: string;
+
+  @Expose()
+  role: Role;
 
   @Expose()
   created_at: Date;

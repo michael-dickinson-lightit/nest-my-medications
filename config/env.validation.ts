@@ -1,10 +1,12 @@
 import { plainToInstance } from 'class-transformer';
 import {
+  IsEmail,
   IsIn,
   IsNotEmpty,
   IsNumber,
   IsOptional,
   IsString,
+  IsUrl,
   ValidateIf,
   validateSync,
 } from 'class-validator';
@@ -122,6 +124,19 @@ export class EnvironmentVariables {
   @IsNumber()
   @IsOptional()
   BCRYPT_SALT_ROUNDS?: number;
+
+  @IsUrl({ require_tld: false })
+  RXNORM_BASE_URL: string;
+
+  @IsString()
+  @IsNotEmpty()
+  SMTP_HOST: string;
+
+  @IsNumber()
+  SMTP_PORT: number;
+
+  @IsEmail({ require_tld: false })
+  MAIL_FROM_ADDRESS: string;
 }
 
 export function validate(config: Record<string, unknown>) {

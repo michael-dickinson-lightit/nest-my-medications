@@ -76,6 +76,25 @@
               "body": null
             },
             "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Sign out (forget the token)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/auth/me",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "pw.env.set(\"token\", \"\");",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
           }
         ]
       },
@@ -179,7 +198,7 @@
         "requests": [
           {
             "v": "1",
-            "name": "List users with token (200)",
+            "name": "List users as patient (403 since step 11)",
             "method": "GET",
             "endpoint": "http://localhost:3000/api/users",
             "params": [],
@@ -250,6 +269,629 @@
             "body": {
               "contentType": "application/json",
               "body": "{\n  \"name\": \"No Token\"\n}"
+            },
+            "requestVariables": []
+          }
+        ]
+      },
+      {
+        "v": 2,
+        "name": "Step 7",
+        "folders": [],
+        "headers": [],
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "requests": [
+          {
+            "v": "1",
+            "name": "Create medication (201)",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/medications",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "pw.env.set(\"medName\", \"Ibuprofen \" + Date.now());",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"<<medName>>\",\n  \"rxcui\": \"5640\",\n  \"dosage\": \"400 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-01\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Duplicate active name (422)",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/medications",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"<<medName>>\",\n  \"rxcui\": \"5640\",\n  \"dosage\": \"200 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-01\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Ends before it starts (422)",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/medications",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"Amoxicillin\",\n  \"dosage\": \"500 mg\",\n  \"frequency_hours\": 8,\n  \"starts_on\": \"2026-12-10\",\n  \"ends_on\": \"2026-12-01\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Frequency out of range (422)",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/medications",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"Paracetamol\",\n  \"dosage\": \"1 g\",\n  \"frequency_hours\": 30,\n  \"starts_on\": \"2026-12-01\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Without token (401)",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/medications",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "none",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"Paracetamol\"\n}"
+            },
+            "requestVariables": []
+          }
+        ]
+      },
+      {
+        "v": 2,
+        "name": "Step 9",
+        "folders": [],
+        "headers": [],
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "requests": [
+          {
+            "v": "1",
+            "name": "Create a medication to test",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/medications",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "pw.env.set(\"step9MedName\", \"Cetirizine \" + Date.now());",
+            "testScript": "pw.env.set(\"medicationId\", pw.response.body.data.id.toString());",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"<<step9MedName>>\",\n  \"dosage\": \"10 mg\",\n  \"frequency_hours\": 24,\n  \"starts_on\": \"2026-12-01\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Get my medication (200)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/medications/<<medicationId>>",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Get another user's medication (404)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/medications/2",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Delete another user's medication (404)",
+            "method": "DELETE",
+            "endpoint": "http://localhost:3000/api/medications/2",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Delete my medication (204)",
+            "method": "DELETE",
+            "endpoint": "http://localhost:3000/api/medications/<<medicationId>>",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Get after delete (404)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/medications/<<medicationId>>",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          }
+        ]
+      },
+      {
+        "v": 2,
+        "name": "Step 10",
+        "folders": [],
+        "headers": [],
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "requests": [
+          {
+            "v": "1",
+            "name": "My medications (defaults)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/me/medications",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Page 1, 2 per page",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/me/medications?page=1&perPage=2",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "perPage=abc (422)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/me/medications?perPage=abc",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          }
+        ]
+      },
+      {
+        "v": 2,
+        "name": "Step 11",
+        "folders": [],
+        "headers": [],
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "requests": [
+          {
+            "v": "1",
+            "name": "List users without token (401)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/users",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "none",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Login as patient",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/auth/login",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "none",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "pw.env.set(\"token\", pw.response.body.data.accessToken);",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"email\": \"patient.demo@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Patient lists users (403)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/users",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Sign up with a role (422)",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/users",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "none",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"Role Demo\",\n  \"email\": \"role.demo@example.com\",\n  \"password\": \"Password123!\",\n  \"role\": \"admin\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Login as admin",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/auth/login",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "none",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "pw.env.set(\"token\", pw.response.body.data.accessToken);",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"email\": \"admin.demo@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Admin lists users (200)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/users",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Admin reads another user (200)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/users/3",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Admin lists medications (403)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/me/medications",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Admin searches drugs (403)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/drugs/search?name=ibuprofen",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          }
+        ]
+      },
+      {
+        "v": 2,
+        "name": "Step 12",
+        "folders": [],
+        "headers": [],
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "requests": [
+          {
+            "v": "1",
+            "name": "Login as patient",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/auth/login",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "none",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "pw.env.set(\"token\", pw.response.body.data.accessToken);",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"email\": \"patient.demo@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Search ibuprofen (200)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/drugs/search?name=ibuprofen",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Search ibupro (brand names first)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/drugs/search?name=ibupro",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Name too short (422)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/drugs/search?name=ib",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          },
+          {
+            "v": "1",
+            "name": "Without token (401)",
+            "method": "GET",
+            "endpoint": "http://localhost:3000/api/drugs/search?name=ibuprofen",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "none",
+              "authActive": true
+            },
+            "preRequestScript": "",
+            "testScript": "",
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "requestVariables": []
+          }
+        ]
+      },
+      {
+        "v": 2,
+        "name": "Step 14",
+        "folders": [],
+        "headers": [],
+        "auth": {
+          "authType": "inherit",
+          "authActive": true
+        },
+        "requests": [
+          {
+            "v": "1",
+            "name": "Create medication (sends reminder email, check http://localhost:8025)",
+            "method": "POST",
+            "endpoint": "http://localhost:3000/api/medications",
+            "params": [],
+            "headers": [],
+            "auth": {
+              "authType": "inherit",
+              "authActive": true
+            },
+            "preRequestScript": "pw.env.set(\"step14MedName\", \"Loratadine \" + Date.now());",
+            "testScript": "",
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"<<step14MedName>>\",\n  \"dosage\": \"10 mg\",\n  \"frequency_hours\": 24,\n  \"starts_on\": \"2026-12-14\"\n}"
             },
             "requestVariables": []
           }
